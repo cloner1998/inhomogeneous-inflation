@@ -225,13 +225,13 @@ The comparison is qualitative, because potentials, dimensions and initial data d
 
 ### Step G: report
 
-- [ ] Report written (about 3 pages)
-- [ ] Every number traced to a script and a data file
-- [ ] Human review
+- [x] Report written (about 3 pages)
+- [x] Every number traced to a script and a data file
+- [x] Human review
 
-**Status:** not started
+**Status:** done
 **Tests:** `make test-G` (all figures exist, no hand-typed numbers listed in `report/numbers.txt`)
-**Done when:** the report has these sections: question and motivation; background and proposed solutions; models and method; results; limitations; what remains open.
+**Done when:** the report has these sections: question and motivation; background and proposed solutions; models and method; results; limitations; what remains open. - The report also has a section "How this was developed with an AI" and a short reference list.
 
 ---
 
