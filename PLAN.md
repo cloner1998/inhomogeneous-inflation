@@ -130,11 +130,11 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step A: homogeneous phase space
 
-- [ ] Homogeneous solver for both potentials
-- [ ] Phase-space trajectories plotted
-- [ ] 60 e-fold thresholds measured from rest
+- [x] Homogeneous solver for both potentials
+- [x] Phase-space trajectories plotted
+- [x] 60 e-fold thresholds measured from rest
 
-**Status:** not started
+**Status:** in progress
 **Tests:** `make test-A`
 **Done when:**
 - The measured thresholds match the slow-roll estimates within 5%: φ₀ ≈ 15.6 (quadratic) and φ₀ ≈ 5.45 (Starobinsky).

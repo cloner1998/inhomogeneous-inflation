@@ -13,6 +13,8 @@ test-0:
 $(STEP_TESTS): test-%:
 	$(PYTEST) -q tests/test_$*.py
 
+test-A: figures
+
 scan:
 	$(PYTHON) -m src.scan
 

@@ -16,8 +16,8 @@ inflation (quadratic and Starobinsky potentials). The full specification is in
    the "Done when" line and STOP so the human can review them.
 3. Implement.
 4. Run `make test-<step>`.
-5. Only if it passes: tick the box in `PLAN.md`, add an entry to `LOG.md`,
-   and commit with the message `step <X>: <what>`.
+5. If it passes: tick the boxes and add an entry to `LOG.md`. Do not commit.
+   The human reviews, then commits and tags.
 6. Stop and report. Do not start the next step.
 
 ## Rules
