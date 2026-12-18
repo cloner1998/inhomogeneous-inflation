@@ -119,12 +119,12 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step 0: setup
 
-- [ ] Repository layout created as in `AGENTS.md`
-- [ ] `Makefile` with `test-A` … `test-F`, `scan`, `figures`, `status`
-- [ ] Test files written from the "Done when" lines below
-- [ ] Human has reviewed the tests, then `chmod -R a-w tests/`
+- [x] Repository layout created as in `AGENTS.md`
+- [x] `Makefile` with `test-A` … `test-F`, `scan`, `figures`, `status`
+- [x] Test files written from the "Done when" lines below
+- [x] Human has reviewed the tests, then `chmod -R a-w tests/`
 
-**Status:** not started
+**Status:** done
 **Tests:** `make test-0` (tests collect and fail only because code is missing)
 **Done when:** every step below has a test file, and the human approves them.
 
@@ -156,7 +156,7 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 |---|---|
 | δφ = 0 | Same N_inf as step A |
 | Very small δφ | N_inf close to the homogeneous value |
-| Free field (V = 0), κ_eff ≈ 20 | Gradient energy falls as a⁻⁴ (slope −4 ± 0.4) |
+| Free field (V = 0), κ_eff = 20 | Total energy 3H² falls as a⁻⁴ (slope −4 ± 0.4) |
 | Constraint | Relative error below 1e-5 |
 | 128 grid points instead of 64 | N_inf changes by less than 1 |
 | Tighter tolerances | No change of label |
@@ -192,6 +192,7 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 **Done when:**
 - Agreement is defined as matching labels and |ΔN| < 2 where ΔN is defined. If both runs reach 90, the labels alone decide.
 - We can state where the simple model works and where it fails.
+- Pairs involving a `numerical_problem` run are counted as `excluded`, reported separately and never dropped silently.
 
 **Outputs:** `data/scan_drag_*.npz`, `figures/fig3_drag_vs_full.png`
 

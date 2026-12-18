@@ -40,6 +40,13 @@ inflation (quadratic and Starobinsky potentials). The full specification is in
 - Success means N_inf >= 60 (definition in `PLAN.md`, section 6).
 - Spatial derivatives use FFT; time integration uses scipy DOP853.
 
+## Environment
+- Use the virtual environment in `.venv/`. Run everything through it, for
+  example `.venv/bin/python` and `.venv/bin/pytest`.
+- The Makefile must call `.venv/bin/pytest`, not the system `pytest`.
+- Do not install packages. If one is missing, stop and ask.
+- Python and package versions are pinned in `requirements.txt`.
+
 ## Layout
 ```text
 PLAN.md      specification and checklist
