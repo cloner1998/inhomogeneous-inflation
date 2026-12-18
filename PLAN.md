@@ -199,9 +199,9 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step E: wavelength check
 
-- [ ] Steps C (rest case) and D repeated for κ = π and κ = 4π on a 20 × 20 grid
+- [x] Steps C (rest case) and D repeated for κ = π and κ = 4π on a 20 × 20 grid
 
-**Status:** not started
+**Status:** done
 **Tests:** `make test-E`
 **Done when:** we know whether the conclusions depend on wavelength.
 **Outputs:** `data/scan_kappa_*.npz`, `figures/fig4_kappa_check.png`

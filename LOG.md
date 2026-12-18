@@ -67,3 +67,11 @@ Format:
 - Open problems: human review of Step D is pending.
 - Deviations from plan: none.
 - data/numerical_problems_drag.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0
+
+## 2026-12-18  step E
+- Done: checked all eight 64-versus-128 point pairs at δφ = 10 in `data/step_E_convergence.csv`. The labels matched and the largest e-fold difference was 6.002e-10. Saved 3,200 REST runs in 160 chunks across the two new wavelengths and models. `data/step_E_scan_timings.csv` records 2.57 s for the serial convergence check, 28.23 s for the full scan and 5.51 s for the drag-only scan, with 20 workers per active scan grid. The resume check skipped all 160 chunks with zero workers and preserved their hashes. Generated `data/summary_E.json`, `data/diagnostics_E.npz` and `figures/fig4_kappa_check.png` from the saved runs. Steps E, A, B, C and D passed with 4, 9, 13, 3 and 17 tests respectively. Verified Step C and D data hashes against the pre-scan snapshot.
+- Decisions: used inclusive, uniformly spaced 20 × 20 grids, 64 points in the full scan and explicit `rtol=1e-11`, `atol=1e-13`. The 5% cutoff uses each model's total across both new wavelengths and both potentials, as in `test_E.py`. The summary contains the two new wavelengths. Diagnostics, boundary plots and reported measurements also use the saved 40 × 40 REST grids at κ = 2π. Used Step D's pair classification, bins, masked contours and slice interpolation. First disagreement and first shift above 0.1 are measured at saved amplitudes. R = 0 is shown in the amplitude panel, and the log R panel shows the positive portion of the same contours.
+- Open problems: human review of Step E is pending. The full Starobinsky slices at δφ = 10 reached 90 e-folds throughout the sampled field range for all three wavelengths, so those slices have no in-grid crossing. The full Starobinsky slice at κ = π and δφ = 5 is also entirely above 60.
+- Deviations from plan: none.
+- data/numerical_problems_kappa_full.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0
+- data/numerical_problems_kappa_drag.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0
