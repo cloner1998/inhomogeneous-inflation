@@ -144,11 +144,11 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step B: solver and validation
 
-- [ ] 1D full solver with FFT derivatives
-- [ ] Drag-only solver
-- [ ] All validation tests below pass
+- [x] 1D full solver with FFT derivatives
+- [x] Drag-only solver
+- [x] All validation tests below pass
 
-**Status:** not started
+**Status:** done
 **Tests:** `make test-B`
 **Done when:**
 
