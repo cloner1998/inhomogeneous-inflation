@@ -194,6 +194,10 @@ def _integrate_expansion(
             stop_reason = "solver_failure"
             break
         if max_constraint_error > constraint_limit:
+            if phase_start is not None:
+                duration = state[-1] - phase_start
+                if duration >= 1:
+                    n_inf = 90.0 if triggered is inflation_limit else duration
             stop_reason = "constraint_violation"
             break
 
