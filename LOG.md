@@ -60,3 +60,10 @@ Format:
 - Open problems: human review of Step C is pending.
 - Deviations from plan: none.
 - data/numerical_problems_full.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0
+
+## 2026-12-18  step D
+- Done: completed the drag-only scan at the saved Step C grid points with explicit `rtol=1e-11` and `atol=1e-13`. Saved 4,000 runs in 120 chunks in 11.45 s using 20 workers per case. A resume check took 0.07 s with zero workers and preserved all full and drag chunk hashes and timestamps. The scan timings are in `data/step_D_scan_timings.csv`. Generated `data/summary_D.json`, `data/diagnostics_D.npz`, and both Figure 3 files from the paired archives. Steps D, A, B, and C passed with 17, 9, 13, and 3 tests respectively.
+- Decisions: retained the existing full-model default for `make scan` and selected drag-only with `SCAN_ARGS='--model drag --workers 20'`. Stored one field value per drag run for `grid_points`, with equal final field extrema. Computed both initial H values from their Friedmann constraints using the common initial kinetic and gradient terms. Counted disagreements at each sampled R over classified pairs. Used Pearson correlation over defined differences. Located the requested rest boundaries by interpolating N_inf first in amplitude and then between field values that bracket 60 e-folds, with no extrapolation. At δφ = 10, all 40 full-model Starobinsky rest runs reached the 90 e-fold cap, so that slice has no in-grid 60 e-fold crossing.
+- Open problems: human review of Step D is pending.
+- Deviations from plan: none.
+- data/numerical_problems_drag.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0

@@ -183,12 +183,12 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step D: drag-only comparison
 
-- [ ] Drag-only model run on the same grid points, both velocity cases
-- [ ] Labels compared everywhere
-- [ ] ΔN = N_full − N_drag computed where both N_inf are below 90
-- [ ] Disagreement plotted against R, κ_eff and ⟨V⟩(0)/V(φ₀)
+- [x] Drag-only model run on the same grid points, both velocity cases
+- [x] Labels compared everywhere
+- [x] ΔN = N_full − N_drag computed where both N_inf are below 90
+- [x] Disagreement plotted against R, κ_eff and ⟨V⟩(0)/V(φ₀)
 
-**Status:** not started
+**Status:** done
 **Tests:** `make test-D`
 **Done when:**
 - Agreement is defined as matching labels and |ΔN| < 2 where ΔN is defined. If both runs reach 90, the labels alone decide.
@@ -247,6 +247,7 @@ The comparison is qualitative, because potentials, dimensions and initial data d
 | They disagree and κ_eff > 1 | Spatial structure of the field is a likely cause |
 | They disagree and ⟨V⟩(0) differs noticeably from V(φ₀) | The drag-only model leaves out the shift in average potential energy |
 
+Note: at fixed κ, R and κ_eff are both functions of δφ alone, and for R ≫ 1, κ_eff ≈ √12/δφ independent of κ. The κ_eff < 1 criterion therefore coincides with δφ ≳ 3.4 and cannot separate the a⁻⁴ assumption from large amplitude by itself. ⟨V⟩(0)/V(φ₀) depends on φ₀ as well and is the only diagnostic with some independence.
 These causes are indications, not proof.
 
 ## 10. Limitations
