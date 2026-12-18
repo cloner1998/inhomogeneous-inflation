@@ -75,3 +75,21 @@ Format:
 - Deviations from plan: none.
 - data/numerical_problems_kappa_full.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0
 - data/numerical_problems_kappa_drag.csv solver_failure=0 constraint_violation=0 nonfinite=0 step_limit=0 nonpositive_H=0
+
+## 2026-12-19  step F
+- Done: set Step F to in progress and checked the acceptance test against the requested evidence and the saved summary files.
+- Decisions: stopped at the evidence-format check as requested. The test accepts one figure basename and one key in `summary_D.json` or `summary_E.json` per row. The proposed boundary and final-field measurements are absent from both accepted summaries. The sub-Hubble agreement counts span the two summaries, and neither summary stores label-only disagreement counts.
+- Open problems: agree on an accepted format for the requested measurements. Step E contains only rest runs, so moving-case results at κ = π and κ = 4π are unavailable in the saved scans. The report, data checks, and acceptance runs are pending.
+- Deviations from plan: none.
+
+## 2026-12-19  step F evidence check
+- Done: probed temporary copies of the Step D and E summaries. Both summary checks rejected the extra top-level `literature` key. The other 19 Step D and E tests passed in the temporary directory. Generated `data/summary_F.json` with `src/step_f_analysis.py` and verified identical regeneration and unchanged hashes for 402 saved scan and summary inputs.
+- Decisions: used Step D's linear interpolation for the 60 e-fold boundaries and evaluated extrema on the saved amplitude grid. Counted success with the saved full-model labels. Used the velocity-matched homogeneous slice for the primary Starobinsky counts and saved the moving result with the rest threshold separately. Used the full model's initial κ_eff for the sub-Hubble bin and kept label-only disagreements separate from the broader Step D and E disagreement counts.
+- Open problems: stopped before writing the report because the proposed sub-Hubble dilution status is unsupported by the saved scans. The sub-Hubble bin has 1,876 agreements, 84 disagreements, 19 label disagreements, and no exclusions. The drag-only model assumes a^-4 dilution, and the saved scans contain no pre-inflation fluctuation-energy time series. The Step B free-field slope is a separate validation. The Starobinsky moving count is 220/220 at its velocity-matched homogeneous threshold, or 270/280 if the rest threshold is used. Step F remains in progress with both boxes open. The Step F acceptance test and subsequent regression runs are pending.
+- Deviations from plan: saved the additional literature measurements separately in `data/summary_F.json` under Option B because the Step D and E validators require exact summary keys.
+
+## 2026-12-19  step F comparison
+- Done: wrote `report/literature_comparison.md` with the four trend statuses, evidence citations, notes, and model differences. Added the moving-start drag fractions and rest-case shift ratios to `data/summary_F.json`, preserving every previous value. Steps F, A, B, C, D, and E passed with 1, 9, 13, 3, 17, and 4 tests, respectively.
+- Decisions: marked sub-Hubble dilution `not comparable` on human review of the evidence. Used the velocity-matched homogeneous thresholds for the plateau comparison. At κ = 2π and δφ = 10 the full Starobinsky runs reached the 90 e-fold cap across the sampled field range in both velocity cases, so the moving fraction is omitted and the rest ratio is undefined. The quadratic rest ratio is 0.01099795 using the magnitude of the largest drag-only shift divided by the full boundary decrease at δφ = 10.
+- Open problems: human review of the Step F report is pending. Step F remains in progress.
+- Deviations from plan: kept the Option B measurements in a separate `summary_F.json` because the D and E validators enforce exact keys. Ran the Step A tests against the saved data and plot with `make -o figures test-A` to avoid regenerating them. No production scans were rerun.

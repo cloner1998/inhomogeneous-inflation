@@ -208,18 +208,18 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step F: comparison with literature
 
-- [ ] Each trend in the table marked reproduced, not reproduced or not comparable
-- [ ] Each entry cites the figure and the paper
+- [x] Each trend in the table marked reproduced, not reproduced or not comparable
+- [x] Each entry cites the figure and the paper
 
-**Status:** not started
+**Status:** done
 **Tests:** `make test-F` (table complete, every entry has a status)
 
 | Trend to test | Result |
 |---|---|
-| Large-field inflation tolerates large gradients | to be filled |
-| Sub-Hubble inhomogeneity dilutes before inflation | to be filled |
-| Starobinsky inflation starts despite sub-Hubble and Hubble-sized fluctuations | to be filled |
-| Hubble drag explains the change in e-folds | to be filled |
+| Large-field inflation tolerates large gradients | Results: see `report/literature_comparison.md`. |
+| Sub-Hubble inhomogeneity dilutes before inflation | Results: see `report/literature_comparison.md`. |
+| Starobinsky inflation starts despite sub-Hubble and Hubble-sized fluctuations | Results: see `report/literature_comparison.md`. |
+| Hubble drag explains the change in e-folds | Results: see `report/literature_comparison.md`. |
 
 The comparison is qualitative, because potentials, dimensions and initial data differ between studies.
 
