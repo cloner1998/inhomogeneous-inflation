@@ -112,6 +112,7 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 - Time: adaptive DOP853, rtol = 1e-8, atol = 1e-10, with time in units of 1/H₀.
 - State vector: φ(x), φ̇(x), H, n.
 - Save for each run: parameters, N_inf, label and largest constraint error.
+- Scans (Steps C to E) use rtol = 1e-11 and atol = 1e-13, passed explicitly by the scan code. The solver defaults above stay unchanged. Reason: with rtol = 1e-8 the constraint residual exceeded 1e-5 after inflation ended (see LOG.md).
 
 ---
 
@@ -134,7 +135,7 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 - [x] Phase-space trajectories plotted
 - [x] 60 e-fold thresholds measured from rest
 
-**Status:** in progress
+**Status:** done
 **Tests:** `make test-A`
 **Done when:**
 - The measured thresholds match the slow-roll estimates within 5%: φ₀ ≈ 15.6 (quadratic) and φ₀ ≈ 5.45 (Starobinsky).
@@ -164,12 +165,12 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 
 ### Step C: main scan (full 1D)
 
-- [ ] Scan code is resumable and parallel
-- [ ] Rest case scanned
-- [ ] Moving case scanned
-- [ ] Failed and `numerical_problem` runs inspected
+- [x] Scan code is resumable and parallel
+- [x] Rest case scanned
+- [x] Moving case scanned
+- [x] Failed and `numerical_problem` runs inspected
 
-**Status:** not started
+**Status:** done 
 **Tests:** `make test-C` (data files complete, labels valid, no missing grid points)
 
 | Potential | φ₀ range | δφ range | Grid at rest | Grid moving |
@@ -185,7 +186,7 @@ The overall scale of V can be removed by rescaling t and x in these classical eq
 - [ ] Drag-only model run on the same grid points, both velocity cases
 - [ ] Labels compared everywhere
 - [ ] ΔN = N_full − N_drag computed where both N_inf are below 90
-- [ ] Disagreement plotted against R and κ_eff
+- [ ] Disagreement plotted against R, κ_eff and ⟨V⟩(0)/V(φ₀)
 
 **Status:** not started
 **Tests:** `make test-D`
@@ -244,6 +245,7 @@ The comparison is qualitative, because potentials, dimensions and initial data d
 | Drag-only agrees with full 1D | Extra friction is enough to explain the result in that region |
 | They disagree and κ_eff < 1 | The a⁻⁴ assumption is a likely cause |
 | They disagree and κ_eff > 1 | Spatial structure of the field is a likely cause |
+| They disagree and ⟨V⟩(0) differs noticeably from V(φ₀) | The drag-only model leaves out the shift in average potential energy |
 
 These causes are indications, not proof.
 
@@ -255,6 +257,8 @@ These causes are indications, not proof.
 - Only two choices of initial velocity.
 - The shortcut is least reliable where R > 1. Mark this region on the maps.
 - The results say nothing about how probable these initial conditions are.
+- Success is judged on box averages with one shared expansion rate. In many successful runs the field ends with a large spread across the box (`phi_min_end`, `phi_max_end`), so parts of the box may not be inflating. Read the maps with this caveat.
+- Most of each map has R > 1 (the R = 1 line lies at δφ ≈ 0.55 for κ = 2π).
 
 ## 11. Contribution
 

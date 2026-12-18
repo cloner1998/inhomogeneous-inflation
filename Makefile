@@ -16,7 +16,7 @@ $(STEP_TESTS): test-%:
 test-A: figures
 
 scan:
-	$(PYTHON) -m src.scan
+	OPENBLAS_NUM_THREADS=1 $(PYTHON) -m src.scan $(SCAN_ARGS)
 
 figures:
 	$(PYTHON) -m src.figures
